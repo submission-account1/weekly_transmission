@@ -1,0 +1,3 @@
+"generation_label","beta_label","K","mean_days","sd_days","peak_tau","peak_mass","r_empirical","R0","r_no_dow","r_dow","delta_r","percent_change_in_r"
+"Fitted SE4IR generation time","Final two-stage direct-fit beta_d, GM = 1",30,5.87797639047731,2.42232669022008,5,0.179421972037305,0.0677285734925285,1.46999658493436,0.0677285734925286,0.0716171398903283,0.00388856639779969,5.74139716412107
+"Resonant generation time","Final two-stage direct-fit beta_d, GM = 1",60,6.5,0.25,7,0.954579352545657,0.0677285734925285,1.60685227742171,0.0677285734925286,0.127662542002994,0.0599339685104651,88.4914083080114

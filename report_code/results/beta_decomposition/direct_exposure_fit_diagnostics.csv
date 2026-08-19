@@ -1,0 +1,3 @@
+"model","objective","convergence_code","objective_value","exposure_rmse","exposure_log_rmse"
+"additive","beta_space_normalized_sse",0,6.32803030789387,566.574513197469,0.62070614886877
+"direct_exposure","forward_lognormal_exposure_likelihood",0,1004.99933493471,221.690570735396,0.217111770993105

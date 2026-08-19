@@ -1,0 +1,31 @@
+\subsection*{Counterfactual Analysis: Without Match}
+
+The no-match counterfactual analysis compared the fitted exposure counts with a scenario in which football-match effects were removed.
+
+The no-match counterfactual uses the same initial conditions, weekly baseline, fixed DOW pattern, compartmental parameters, and fine-step simulation scheme as the final two-stage direct-fit model, but sets the match addition to zero:
+\[
+\beta_{\mathrm{match}}(t)=0.
+\]
+This removal is applied to all selected match dates; in practice, it only changes dates with positive fitted match additions.
+
+Through 18 July 2021, the cumulative simulated exposure count was 51,743 with match additions and 27,623 with match additions removed. The difference was 24,120, equal to 46.6\% of the with-match total. Through 1 November 2021, the cumulative simulated exposure count was 118,594 with match additions and 45,767 with match additions removed. The difference was 72,827, equal to 61.4\% of the with-match total. The larger percentage by 1 November does not imply that football-associated transmission continued after the tournament. After the June--July divergence, the larger infectious pool in the with-match trajectory continues to seed later exposures under the same weekly baseline and DOW pattern, so the early difference compounds through the forward simulation.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/no_match_counterfactual.png}
+\caption{Transmission events and infectious prevalence with and without match additions under the final two-stage direct-fit model.}
+\label{fig:no_match_counterfactual}
+\end{figure}
+
+\subsection*{Match Randomisation}
+
+This scenario analysis assesses whether the scheduling of matches had an impact on total transmissions within the Euro 2020 period. The empirical match schedule produced 45,288 cumulative exposure events over 18 June--18 July 2021. This window extends one week beyond the final match on 11 July to allow for generation-time lag from the final match. The first and last positive match additions, on 18 June and 11 July 2021, were fixed, while the four intermediate positive match additions were randomised across the 22 candidate days from 19 June to 10 July 2021, giving 7,315 possible alternative schedules. Across these possibilities, the randomised distribution ranged from 36,448 to 48,127, with mean cumulative exposure of 43,492 and median cumulative exposure of 43,672.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/density_cumexposure_additive_no_bootstrap.png}
+\caption{Randomisation distribution of cumulative exposure events over 18 June--18 July 2021, compared with the empirical match-addition arrangement.}
+\label{fig:match_randomisation_density}
+\end{figure}
+
+The empirical arrangement lay at approximately the 76.8th percentile of the randomised distribution. Thus, the observed match timing produced relatively higher cumulative exposure than the average randomised schedule, but it was not an extreme high-transmission arrangement: 23.2\% of randomised schedules produced equal or higher cumulative exposure. This suggests that the real match timing was moderately favourable to cumulative exposure growth under the fitted model, but not uniquely or exceptionally so.

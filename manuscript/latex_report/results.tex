@@ -1,0 +1,111 @@
+\section*{Results}
+
+\subsection*{DOW and Match Effects}
+
+After fitting initial conditions using the 11 May--31 May 2021 data, the state at the start of 1 June was
+\[
+E_1=16.52,\quad
+E_2=19.54,\quad
+E_3=23.11,\quad
+E_4=27.34,
+\]
+giving total exposed prevalence \(E_{\mathrm{tot}}=86.52\) and infectious prevalence \(I=32.33\).
+
+After jointly fitting \(\beta(t)\) to the transmission data, we identified a practical identifiability issue between the DOW multiplier and match-date additions, most clearly on Tuesdays, where the estimated transmission rate was unexpectedly high compared with other working days.
+
+The final transmission fit used a two-stage direct forward-simulation procedure. To reduce the identifiability problem between a recurring Tuesday multiplier and Tuesday match effects, 22 June and 29 June 2021 were excluded only when estimating the DOW multipliers. Those fitted DOW multipliers were then held fixed, and the weekly baselines and all eight match-date additions were refitted over the full 1 June--1 November 2021 window with all match dates included.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/final_two_stage_direct_fit.png}
+\caption{NHS COVID-19 App observed daily exposure incidence and \(SE_4IR\) compartmental fitted transmission data. Vertical dotted lines mark the selected Euro 2020 match dates.}
+\label{fig:final_two_stage_direct_fit}
+\end{figure}
+
+The initial joint direct-exposure fit reproduced the overall scale of exposure incidence reasonably well: the simulated total exposure count was 95.2\% of the observed total, corresponding to an overall underestimation of 4.8\% and a mean absolute daily percentage error (MAPE) of 15.5\%. The final forward-simulated trajectory reproduced the empirical exposure series closely (Figure~\ref{fig:final_two_stage_direct_fit}). Across the 154 daily observations from 1 June to 1 November 2021, the observed exposure total was 121,132 and the fitted exposure total was 118,594, equal to 97.90\% of the observed total. The RMSE was 166.08 daily exposure events and the log RMSE was 0.1619.
+
+The fitted DOW pattern was skewed towards Friday and the weekend. The final DOW multipliers were 0.878 for Monday, 0.860 for Tuesday, 0.814 for Wednesday, 0.828 for Thursday, 1.102 for Friday, 1.589 for Saturday, and 1.121 for Sunday, with the DOW geometric mean equal to one by construction. Saturday had the largest fitted multiplier, while Monday to Thursday were below the weekly baseline.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\linewidth]{figures/discrete_additive_matchbeta_dow.png}
+\caption{Final DOW \(\beta_{\mathrm{DOW}}\) multipliers from the two-stage direct fit.}
+\label{fig:dow_multiplier}
+\end{figure}
+
+The fitted match additions are reported in Table~\ref{tab:match_additions}. Positive additions were estimated for seven of the eight selected match dates, with the highest match-associated transmission rate on 11 July 2021, \(\beta_{\mathrm{match}}=2.584\), for the Italy vs England final, and a negligible effect on the 26 June Wales vs Denmark match, \(\beta_{\mathrm{match}}=0\).
+
+\begin{table}[H]
+\centering
+\caption{Final Euro 2020 match-day \(\beta_{\mathrm{match}}\) additions.}
+\label{tab:match_additions}
+\small
+\begin{tabularx}{\textwidth}{c l Y c}
+\toprule
+No. & Date & Match & \(\beta_{\mathrm{match}}\)\\
+\midrule
+1 & 13 Jun 2021 & England vs Croatia & 0.272\\
+2 & 18 Jun 2021 & England vs Scotland & 0.838\\
+3 & 22 Jun 2021 & Czech Republic vs England & 0.490\\
+4 & 26 Jun 2021 & Wales vs Denmark & 0.000\\
+5 & 29 Jun 2021 & England vs Germany & 0.873\\
+6 & 03 Jul 2021 & Ukraine vs England & 0.999\\
+7 & 07 Jul 2021 & England vs Denmark & 1.318\\
+8 & 11 Jul 2021 & Italy vs England & 2.584\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection*{Renewal Resonance Diagnostic}
+
+Using the fitted \(SE_4IR\) generation-time kernel and daily \(R(t)\) values over 1 June--1 July 2021, the no-DOW reference \((\beta_{\mathrm{DOW}}(t)=1)\) and the fitted recurring DOW multipliers gave slightly different epidemic growth rates:
+\[
+r_{\mathrm{noDOW}}=0.11181\ \mathrm{day}^{-1},
+\qquad
+r_{\mathrm{DOW}}=0.11446\ \mathrm{day}^{-1}.
+\]
+The resulting growth-rate difference was
+\[
+\Delta r
+=
+r_{\mathrm{DOW}}-r_{\mathrm{noDOW}}
+=
+0.00264\ \mathrm{day}^{-1},
+\]
+corresponding to a 2.37\% relative increase in the daily exponential growth rate.
+
+The renewal growth-rate difference can be translated into an idealised final-day incidence multiplier:
+\[
+\frac{I_{\mathrm{DOW}}(T)}{I_{\mathrm{noDOW}}(T)}
+=
+\exp(\Delta rT).
+\]
+For \(T=153\) days, corresponding to the elapsed time from 1 June to 1 November 2021,
+\[
+\exp(0.00264\times153)=1.50.
+\]
+Thus, in the idealised renewal calculation, the daily incidence at day 153 would be about 1.50 times higher with the DOW multipliers than without them. This is a final-day incidence multiplier, not a cumulative case-count multiplier.
+Equivalently, removing the DOW multiplier gives a renewal-implied final-day reduction of 33.3\%.
+
+To compare this renewal result with the fitted compartmental model, two forward simulations were carried out using the fitted \(SE_4IR\) model, the same 1 June 2021 initial state, the same weekly baseline \(\beta_{\mathrm{baseline}}(t)\), and the same match additions \(\beta_{\mathrm{match}}(t)\). The with-DOW simulation used
+\[
+\beta(t)=\beta_{\mathrm{baseline}}(t)\beta_{\mathrm{DOW}}(t)+\beta_{\mathrm{match}}(t),
+\]
+whereas the no-DOW simulation set
+\[
+\beta_{\mathrm{DOW}}(t)=1,
+\qquad
+\beta(t)=\beta_{\mathrm{baseline}}(t)+\beta_{\mathrm{match}}(t).
+\]
+On 1 November 2021, the with-DOW daily exposure incidence was 373.46, while the no-DOW daily exposure incidence was 255.49, giving a final-day DOW/no-DOW ratio of 1.46, or a 31.6\% final-day reduction when removing the DOW multiplier (Figure~\ref{fig:dow_no_dow_forward}). This closely aligns with the prediction from the renewal approach. Over the full 1 June--1 November window, the cumulative with-DOW and no-DOW totals were 118,594 and 94,551, giving a cumulative ratio of 1.25.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/dow_no_dow_forward_1jun_1nov.png}
+\caption{Forward simulation comparing fitted trajectories with and without DOW multipliers.}
+\label{fig:dow_no_dow_forward}
+\end{figure}
+
+\subsection*{Condition for Strong Resonance}
+
+This scenario analysis aims to visualise what a resonating generation-time distribution would look like, so that, under the observed weekly pattern, it maximises the difference in growth rate. We used a deterministic grid search over possible generation-time distributions, using gamma distributions with mean values from 2 to 14 days and standard deviations from 0.25 to 6 days, both in 0.25-day increments. For each candidate generation-time kernel, \(r_{\mathrm{DOW}}\) and \(r_{\mathrm{noDOW}}\) were calculated directly from the renewal matrix using known \(R(t)\), with \(R_{\mathrm{DOW}}(t)=\{\beta_{\mathrm{baseline}}(t)\beta_{\mathrm{DOW}}(t)+\beta_{\mathrm{match}}(t)\}/\delta\), \(R_{\mathrm{noDOW}}(t)=\{\beta_{\mathrm{baseline}}(t)+\beta_{\mathrm{match}}(t)\}/\delta\), and the assumption \(S(t)/N_{\mathrm{eff}}\approx1\). The selected maximum-resonance generation-time kernel had a mean generation time of 7.25 days, a standard deviation of 0.25 days, and its largest daily mass, 0.840, at generation time 8 days. This gave \(r_{\mathrm{noDOW}}=0.08197\ \mathrm{day}^{-1}\), \(r_{\mathrm{DOW}}=0.09595\ \mathrm{day}^{-1}\), and \(\Delta r=0.01398\ \mathrm{day}^{-1}\).

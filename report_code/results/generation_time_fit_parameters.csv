@@ -1,0 +1,3 @@
+"model","gamma","exposed_stage_rate","delta","grid_error","weibull_shape","weibull_scale"
+"SEEEEIR",0.2325,0.93,0.9295,0.00266122354181294,2.826,5.665
+"SEIR",0.33,NA,0.335,0.0298824942090893,2.826,5.665

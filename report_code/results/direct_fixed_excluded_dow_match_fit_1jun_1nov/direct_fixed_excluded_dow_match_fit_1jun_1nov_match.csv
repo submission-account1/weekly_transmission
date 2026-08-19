@@ -1,0 +1,9 @@
+"model","match_id","match_date","match_label","beta_match","beta_baseline","fitted_beta","daily_beta"
+"direct_fixed_excluded_dow_match_fit_1jun_1nov","match_1",2021-06-13,"England vs Croatia",0.271869808004468,1.60738904475289,1.87925885275736,1.54443030085496
+"direct_fixed_excluded_dow_match_fit_1jun_1nov","match_2",2021-06-18,"England vs Scotland",0.838099466660087,1.30481628161499,2.14291574827508,2.11097900673164
+"direct_fixed_excluded_dow_match_fit_1jun_1nov","match_3",2021-06-22,"Czech Republic vs England",0.48972009497452,1.01581515315564,1.50553524813016,1.57791147716015
+"direct_fixed_excluded_dow_match_fit_1jun_1nov","match_4",2021-06-26,"Wales vs Denmark",0,1.87660861338599,1.87660861338599,1.74016193886522
+"direct_fixed_excluded_dow_match_fit_1jun_1nov","match_5",2021-06-29,"England vs Germany",0.872889630733245,0.716039131273924,1.58892876200717,1.69078475214065
+"direct_fixed_excluded_dow_match_fit_1jun_1nov","match_6",2021-07-03,"Ukraine vs England",0.999256606793734,1.32280484012841,2.32206144692214,2.54212033049981
+"direct_fixed_excluded_dow_match_fit_1jun_1nov","match_7",2021-07-07,"England vs Denmark",1.31758506984282,0.677013635670775,1.99459870551359,2.0486987717421
+"direct_fixed_excluded_dow_match_fit_1jun_1nov","match_8",2021-07-11,"Italy vs England",2.58401779648247,0.932872379604838,3.51689017608731,4.15376776158215

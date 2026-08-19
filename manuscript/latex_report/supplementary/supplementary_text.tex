@@ -1,0 +1,341 @@
+% !TeX root = supplementary_text.tex
+\documentclass[11pt]{article}
+\input{supplementary_preamble}
+
+\begin{document}
+
+\section*{S1 Supplementary Text}
+
+\subsection*{Model Implementation}
+
+This section gives the mathematical form of the compartmental model used in the analysis. The aim is to make explicit how the generation-time density \(g(t)\), the force of infection \(\lambda\), the expected exposure incidence \(\mu\), and the transition probabilities are connected. No software implementation details are included.
+
+\subsubsection*{Generation time and infectiousness weighting}
+
+Generation time is defined here as the time from exposure of a primary infected individual to exposure of a secondary infected individual. In an SEIR-type model with no infectiousness during the exposed period and constant infectiousness while in infectious compartments, the generation-time density is proportional to the probability that an individual exposed at time 0 is infectious at infection-age \(t\). After normalisation, this gives
+\begin{equation}
+g(t)
+=
+\frac{\Pr\{\text{infectious at infection-age }t\}}
+{\int_0^\infty \Pr\{\text{infectious at infection-age }u\}\,du},
+\qquad t>0.
+\label{eq:supp_generation_general_definition}
+\end{equation}
+The denominator is the mean infectious duration. This normalisation ensures that
+\begin{equation}
+\int_0^\infty g(t)\,dt=1.
+\end{equation}
+
+The continuous density \(g(t)\) is converted to the daily probability kernel used in renewal calculations by binning over daily intervals:
+\begin{equation}
+g_\tau
+=
+\int_{\tau-1}^{\tau} g(u)\,du,
+\qquad
+\tau=1,\ldots,K,
+\label{eq:supp_discrete_generation_kernel}
+\end{equation}
+with the retained kernel normalised so that \(\sum_{\tau=1}^{K}g_\tau=1\). Thus \(g_\tau\) is the probability that a secondary exposure occurs \(\tau\) days after the primary exposure.
+
+\subsubsection*{Standard SEIR generation time}
+
+In the standard SEIR model,
+\[
+S \longrightarrow E \longrightarrow I \longrightarrow R,
+\]
+the exposed residence time is exponentially distributed with rate \(\gamma\), and the infectious residence time is exponentially distributed with rate \(\delta\). Thus the mean exposed duration is \(1/\gamma\), and the mean infectious duration is \(1/\delta\). If the latent and infectious residence times are independent, then the generation-time density is
+\begin{equation}
+g_{\mathrm{SEIR}}(t)
+=
+\frac{\gamma\delta}{\gamma-\delta}
+\left\{
+\exp(-\delta t)-\exp(-\gamma t)
+\right\},
+\qquad t>0,\quad \gamma\neq\delta.
+\label{eq:supp_seir_generation}
+\end{equation}
+When \(\gamma=\delta\), equation~\eqref{eq:supp_seir_generation} is replaced by its limit,
+\begin{equation}
+g_{\mathrm{SEIR}}(t)
+=
+\gamma^2t\exp(-\gamma t),
+\qquad t>0.
+\end{equation}
+The standard SEIR model has a memoryless exposed period, so it places relatively high probability on very short generation times.
+
+\subsubsection*{\(SE_4IR\) generation time used in this study}
+
+The fitted model in this study is the \(SE_4IR\) model,
+\[
+S
+\longrightarrow
+E_1\longrightarrow E_2\longrightarrow E_3\longrightarrow E_4
+\longrightarrow
+I
+\longrightarrow
+R.
+\]
+The exposed-stage progression rate is \(4\gamma\), so the total exposed duration has an Erlang distribution with shape 4, rate \(4\gamma\), and mean \(1/\gamma\). The infectious removal rate is \(\delta\), so the mean infectious duration is \(1/\delta\). Under the Erlang-distributed SEIR renewal-equation equivalence, the corresponding \(SE_4IR\) generation-time density is given by Champredon et al.~\cite[equation~(3.15)]{champredon2018erlang}:
+\begin{equation}
+g_{\mathrm{SE}_4\mathrm{IR}}(t)
+=
+\frac{\delta}{3!}
+\left(
+\frac{4\gamma}{4\gamma-\delta}
+\right)^4
+\exp(-\delta t)
+\int_0^{(4\gamma-\delta)t} u^3\exp(-u)\,du,
+\qquad t>0.
+\label{eq:supp_se4ir_generation}
+\end{equation}
+The equivalent closed form is
+\begin{equation}
+\begin{aligned}
+g_{\mathrm{SE}_4\mathrm{IR}}(t)
+&=
+\delta
+\left(
+\frac{4\gamma}{4\gamma-\delta}
+\right)^4
+\exp(-\delta t)
+\left[
+1
+-
+\exp\{-(4\gamma-\delta)t\}
+\right.\\
+&\qquad\left.
+\times
+\left\{
+1+(4\gamma-\delta)t
++
+\frac{(4\gamma-\delta)^2t^2}{2}
++
+\frac{(4\gamma-\delta)^3t^3}{3!}
+\right\}
+\right],
+\qquad t>0.
+\end{aligned}
+\label{eq:supp_se4ir_generation_closed}
+\end{equation}
+When \(4\gamma=\delta\), equation~\eqref{eq:supp_se4ir_generation} is replaced by its limit,
+\begin{equation}
+g_{\mathrm{SE}_4\mathrm{IR}}(t)
+=
+\frac{\delta^5t^4\exp(-\delta t)}{4!},
+\qquad t>0.
+\label{eq:supp_se4ir_generation_limit}
+\end{equation}
+The analysis uses the fitted values
+\[
+\gamma=0.2324\ \mathrm{day}^{-1},
+\qquad
+\delta=0.9297\ \mathrm{day}^{-1}.
+\]
+Thus the exposed-stage progression rate is \(4\gamma=0.9297\ \mathrm{day}^{-1}\), the mean exposed duration is \(1/\gamma=4.30\) days, and the mean infectious duration is \(1/\delta=1.08\) days. These parameters were chosen to make the \(SE_4IR\) generation-time distribution match the selected Weibull generation-time target more closely than the standard SEIR model.
+
+\subsubsection*{Force of infection and exposure incidence}
+
+Let \(N_{\mathrm{eff}}\) be the effective population size, \(S(t)\) the susceptible population, and \(I(t)\) the infectious population. In the \(SE_4IR\) model there is one infectious compartment, so the force of infection is
+\begin{equation}
+\lambda(t)
+=
+\frac{\beta(t)I(t)}{N_{\mathrm{eff}}},
+\label{eq:supp_force_infection_continuous}
+\end{equation}
+where \(\beta(t)\) is the time-dependent transmission rate. The expected instantaneous exposure incidence is
+\begin{equation}
+\mu(t)
+=
+\lambda(t)S(t)
+=
+\frac{\beta(t)S(t)I(t)}{N_{\mathrm{eff}}}.
+\label{eq:supp_mu_continuous}
+\end{equation}
+
+For the fine-step deterministic approximation, each calendar day \(t\) is divided into internal steps \(j\) of length \(h=0.01\) days. The daily value \(\beta(t)\) is held fixed within the day. At internal step \(j\),
+\begin{equation}
+\lambda_{t,j}
+=
+\frac{\beta(t)I_{t,j}}{N_{\mathrm{eff}}},
+\label{eq:supp_lambda_step}
+\end{equation}
+and the probability that a susceptible individual becomes exposed during that internal step is
+\begin{equation}
+p_{\lambda,t,j}(h)
+=
+1-\exp\{-\lambda_{t,j}h\}.
+\label{eq:supp_infection_probability}
+\end{equation}
+The expected number of new exposures in that internal step is therefore
+\begin{equation}
+\mu_{t,j}
+=
+S_{t,j}p_{\lambda,t,j}(h).
+\label{eq:supp_mu_step_exact}
+\end{equation}
+For small \(h\), this is well approximated by
+\begin{equation}
+\mu_{t,j}
+\approx
+\lambda_{t,j}S_{t,j}h
+=
+\frac{\beta(t)S_{t,j}I_{t,j}}{N_{\mathrm{eff}}}h.
+\label{eq:supp_mu_step_approx}
+\end{equation}
+The model-fitted daily exposure incidence is the sum of the internal exposure increments:
+\begin{equation}
+\widehat{\mu}_{t}
+=
+\sum_j \mu_{t,j}.
+\label{eq:supp_daily_mu}
+\end{equation}
+
+\subsubsection*{Transition probabilities and \(SE_4IR\) state equations}
+
+During one internal step of length \(h\), the probability of progressing from one exposed stage to the next is
+\begin{equation}
+p_E(h)
+=
+1-\exp(-4\gamma h),
+\label{eq:supp_pE}
+\end{equation}
+and the probability of leaving the infectious compartment is
+\begin{equation}
+p_I(h)
+=
+1-\exp(-\delta h).
+\label{eq:supp_pI}
+\end{equation}
+The \(SE_4IR\) state vector at internal step \(j\) of day \(t\) is
+\[
+\mathbf X_{t,j}
+=
+(S_{t,j},E_{1,t,j},E_{2,t,j},E_{3,t,j},E_{4,t,j},I_{t,j},R_{t,j}).
+\]
+Using the exposure increment \(\mu_{t,j}\) and the transition probabilities above, the deterministic state update is
+\begin{equation}
+\begin{aligned}
+S_{t,j+1} &= S_{t,j}-\mu_{t,j},\\
+E_{1,t,j+1} &= E_{1,t,j}+\mu_{t,j}-p_E(h)E_{1,t,j},\\
+E_{2,t,j+1} &= E_{2,t,j}+p_E(h)E_{1,t,j}-p_E(h)E_{2,t,j},\\
+E_{3,t,j+1} &= E_{3,t,j}+p_E(h)E_{2,t,j}-p_E(h)E_{3,t,j},\\
+E_{4,t,j+1} &= E_{4,t,j}+p_E(h)E_{3,t,j}-p_E(h)E_{4,t,j},\\
+I_{t,j+1} &= I_{t,j}+p_E(h)E_{4,t,j}-p_I(h)I_{t,j},\\
+R_{t,j+1} &= R_{t,j}+p_I(h)I_{t,j}.
+\end{aligned}
+\label{eq:supp_se4ir_state_update}
+\end{equation}
+At the end of a calendar day, the final internal-step state becomes the starting state for the next day.
+
+\subsubsection*{Time-dependent transmission rate in the fitted model}
+
+The fitted \(SE_4IR\) model uses the same compartmental parameters \(\gamma\), \(\delta\), \(h\), and \(N_{\mathrm{eff}}\) throughout the analysis. Time variation enters through \(\beta(t)\), which is decomposed as
+\begin{equation}
+\beta(t)
+=
+\beta_{\mathrm{baseline}}(t)\beta_{\mathrm{DOW}}(t)
++
+\beta_{\mathrm{match}}(t).
+\label{eq:supp_beta_decomposition}
+\end{equation}
+Here \(\beta_{\mathrm{baseline}}(t)\) is the slowly changing weekly baseline transmission rate, \(\beta_{\mathrm{DOW}}(t)\) is the recurring day-of-week multiplier, and \(\beta_{\mathrm{match}}(t)\) is a non-negative additive match-day term. The day-of-week multipliers are constrained to have geometric mean one:
+\begin{equation}
+\left(
+\prod_{d=1}^{7}\beta_{\mathrm{DOW},d}
+\right)^{1/7}
+=1.
+\label{eq:supp_dow_constraint}
+\end{equation}
+This constraint means that the day-of-week term redistributes transmission within a week rather than changing the weekly average transmission level by itself.
+
+The main outcome generated by the fitted compartmental model is \(\widehat{\mu}_t\), the expected number of exposure events on day \(t\). The same fitted \(SE_4IR\) generation-time kernel, \(g_\tau\), is then used in the renewal-equation resonance diagnostic to ask whether the recurring day-of-week pattern in \(\beta(t)\) changes the asymptotic epidemic growth rate.
+
+\clearpage
+\subsection*{Definitions}
+
+Compartment notation follows standard epidemic-model convention \cite{kermack1927theory}. Generation-time and renewal-equation quantities follow model-consistent generation-interval notation \cite{svensson2007generation,wallinga2007generation}, with the staged \(SE_4IR\) generation-time form taken from the Erlang-distributed SEIR renewal equivalence \cite{champredon2018erlang}. Symbols in this supplement denote counts of people or exposure events unless explicitly stated otherwise.
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}p{0.16\textwidth}p{0.20\textwidth}p{0.56\textwidth}@{}}
+\toprule
+\textbf{Symbol} & \textbf{Unit or scale} & \textbf{Definition}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Symbol} & \textbf{Unit or scale} & \textbf{Definition}\\
+\midrule
+\endhead
+\endfoot
+\(S(t)\) & people & Susceptible population: total number of people in the susceptible compartment at time \(t\).\\
+\(E(t)\) & people & Exposed population in a standard SEIR model: total number of infected people not yet infectious.\\
+\(E_1(t),\ldots,E_4(t)\) & people & Exposed-stage populations in the \(SE_4IR\) model: infected, not-yet-infectious people passing through four sequential exposed compartments.\\
+\(I(t)\) & people & Infectious population: total number of people in the infectious compartment at time \(t\).\\
+\(R(t)\), compartment context & people & Removed or recovered population: total number of people no longer contributing to transmission.\\
+\(N_{\mathrm{eff}}\) & people & Effective population size used in the transmission denominator.\\
+\(\mathbf X_{t,j}\) & people & Model state vector at internal step \(j\) of calendar day \(t\): \((S,E_1,E_2,E_3,E_4,I,R)\).\\
+\(t\) & days & Continuous time in generation-time equations, and calendar-day index in daily model quantities.\\
+\(j\) & step index & Internal numerical step within a calendar day.\\
+\(h\) & days & Internal step length; this analysis uses \(h=0.01\) days.\\
+\(\tau\) & days & Discrete generation-time lag used in daily renewal calculations.\\
+\(K\) & days & Maximum generation-time lag retained in the discrete renewal kernel.\\
+\(\gamma\) & day\(^{-1}\) & Mean exposed-period rate parameter; the mean total exposed duration is \(1/\gamma\).\\
+\(4\gamma\) & day\(^{-1}\) & Progression rate from each exposed stage to the next in the \(SE_4IR\) model.\\
+\(\delta\) & day\(^{-1}\) & Infectious removal rate; the mean infectious duration is \(1/\delta\).\\
+\(g(t)\) & day\(^{-1}\) & Continuous generation-time density: probability density for the delay from exposure of a primary case to exposure of a secondary case.\\
+\(g_{\mathrm{SEIR}}(t)\) & day\(^{-1}\) & Generation-time density implied by the standard SEIR model with one exposed and one infectious compartment.\\
+\(g_{\mathrm{SE}_4\mathrm{IR}}(t)\) & day\(^{-1}\) & Generation-time density implied by the fitted \(SE_4IR\) model with four exposed stages and one infectious compartment.\\
+\(g_\tau\) & probability & Daily discrete generation-time kernel: probability that secondary exposure occurs \(\tau\) days after primary exposure.\\
+\(\lambda(t)\) & day\(^{-1}\) & Force of infection: per-susceptible rate of becoming exposed at time \(t\).\\
+\(\lambda_{t,j}\) & day\(^{-1}\) & Force of infection during internal step \(j\) of calendar day \(t\).\\
+\(\mu(t)\) & exposure events day\(^{-1}\) & Expected instantaneous exposure incidence generated by the compartmental model.\\
+\(\mu_{t,j}\) & exposure events & Expected number of new exposure events during internal step \(j\) of day \(t\).\\
+\(\widehat{\mu}_t\) & exposure events & Model-fitted daily exposure incidence, obtained by summing internal-step exposure increments over day \(t\).\\
+\(Y_t\) & exposure events & Observed daily exposure incidence from the NHS COVID-19 app data on calendar day \(t\).\\
+\(I_t\) & exposure events & Daily exposure incidence in the renewal-equation notation; distinct from the infectious compartment \(I(t)\).\\
+\(\beta(t)\) & day\(^{-1}\) & Time-dependent effective transmission rate in the compartmental model.\\
+\(\beta_{\mathrm{baseline}}(t)\) & day\(^{-1}\) & Week-level baseline transmission rate, constant within a calendar week but allowed to change between weeks.\\
+\(\beta_{\mathrm{DOW}}(t)\) & multiplier & Recurring day-of-week transmission multiplier applied to the baseline term.\\
+\(\beta_{\mathrm{DOW},d}\) & multiplier & Day-specific DOW multiplier for weekday \(d\), constrained to have geometric mean one.\\
+\(\beta_{\mathrm{match}}(t)\) & day\(^{-1}\) & Non-negative additive transmission-rate term assigned to selected match dates.\\
+\(d\) & weekday index & Index for day of week in the DOW multiplier constraint.\\
+\(p_{\lambda,t,j}(h)\) & probability & Probability that one susceptible individual becomes exposed during internal step \(j\) of day \(t\).\\
+\(p_E(h)\) & probability & Probability that an individual progresses from one exposed stage to the next during one internal step.\\
+\(p_I(h)\) & probability & Probability that an infectious individual leaves the infectious compartment during one internal step.\\
+\(\Pr(\cdot)\) & probability & Probability of the event inside parentheses.\\
+\(R(t)\), renewal context & dimensionless & Time-varying reproduction number used in the renewal diagnostic.\\
+\(R_0\) & dimensionless & Baseline reproduction scale used when calibrating renewal growth.\\
+\(r\) & day\(^{-1}\) & Exponential growth rate implied by the renewal calculation.\\
+\(r_{\mathrm{DOW}}\) & day\(^{-1}\) & Renewal growth rate when the fitted DOW transmission pattern is retained.\\
+\(r_{\mathrm{noDOW}}\) & day\(^{-1}\) & Renewal growth rate when DOW multipliers are set to one.\\
+\(\Delta r\) & day\(^{-1}\) & Difference in growth rate, \(r_{\mathrm{DOW}}-r_{\mathrm{noDOW}}\).\\
+\(n_{\mathrm{obs}}\) & count & Number of daily observations included in a fitted time window.\\
+\(\sigma_{\mathrm{obs}}\) & log scale & Standard deviation of the lognormal observation model.\\
+RMSE & exposure events & Root mean squared error between observed and fitted daily exposure incidence.\\
+log RMSE & log scale & Root mean squared error after comparing observed and fitted daily exposure incidence on the log scale.\\
+MAPE & percent & Mean absolute percentage error between observed and fitted daily exposure incidence.\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\clearpage
+\section*{Supplementary References}
+
+\begin{thebibliography}{9}
+
+\bibitem{kermack1927theory}
+Kermack WO, McKendrick AG. A contribution to the mathematical theory of epidemics. Proc R Soc Lond A. 1927;115(772):700--21. doi:10.1098/rspa.1927.0118.
+
+\bibitem{svensson2007generation}
+Svensson A. A note on generation times in epidemic models. Math Biosci. 2007;208(1):300--11. doi:10.1016/j.mbs.2006.10.010.
+
+\bibitem{wallinga2007generation}
+Wallinga J, Lipsitch M. How generation intervals shape the relationship between growth rates and reproductive numbers. Proc Biol Sci. 2007;274(1609):599--604. doi:10.1098/rspb.2006.3754.
+
+\bibitem{champredon2018erlang}
+Champredon D, Dushoff J, Earn DJD. Equivalence of the Erlang-distributed SEIR epidemic model and the renewal equation. SIAM J Appl Math. 2018;78(6):3258--78. doi:10.1137/18M1186411.
+
+\end{thebibliography}
+
+\end{document}

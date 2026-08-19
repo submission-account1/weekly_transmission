@@ -1,0 +1,2 @@
+"model","analysis_start","analysis_end","elapsed_days","n_inclusive_dates","convergence_code","objective_value","observed_exposure_total","simulated_exposure_total","simulated_minus_observed","simulated_percent_of_observed","rmse","log_rmse"
+"direct_fixed_excluded_dow_match_fit_1jun_1nov",2021-06-01,2021-11-01,153,154,0,991.845632782701,121131.716623634,118593.670207689,-2538.04641594522,97.9047218295179,166.083658918316,0.161898662042082

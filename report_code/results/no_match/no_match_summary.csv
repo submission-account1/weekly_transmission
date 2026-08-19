@@ -1,0 +1,2 @@
+"model","analysis_start","analysis_end","observed_exposure_total","with_match_total","no_match_total","difference","no_match_percent_of_with_match","difference_percent_of_with_match","no_match_percent_of_observed","with_match_percent_of_observed"
+"direct_fixed_excluded_dow_match_fit_1jun_1nov_no_match",2021-06-01,2021-11-01,121131.716623634,118593.670207689,45766.8106057485,72826.8596019401,38.5912760146463,61.4087239853537,37.7826814326008,97.9047218295176

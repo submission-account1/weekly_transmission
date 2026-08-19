@@ -1,0 +1,2 @@
+"initialisation_start","initialisation_end","analysis_start","analysis_end","initialisation_convergence_code","initialisation_negative_log_likelihood","daily_beta_method","beta_min","beta_max"
+2021-05-11,2021-05-31,2021-06-01,2021-11-01,0,303.465412423863,"fine_step_root_solved",0.357766231076742,6.77586039222218

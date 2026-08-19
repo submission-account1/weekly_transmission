@@ -1,0 +1,86 @@
+% !TeX root = figures.tex
+\documentclass[11pt]{article}
+\input{supplementary_preamble}
+
+\begin{document}
+
+\section*{Supplementary Figures}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+node distance=0.95cm,
+comp/.style={draw, rounded corners=2pt, minimum width=0.78cm, minimum height=0.55cm, align=center, font=\small},
+flow/.style={-{Latex[length=2mm]}, thick},
+redflow/.style={-{Latex[length=2mm]}, thick, red!75!black},
+lab/.style={font=\scriptsize, inner sep=1pt}
+]
+\node[comp] (S) {$S$};
+\node[comp, right=of S] (E1) {$E_1$};
+\node[comp, right=of E1] (E2) {$E_2$};
+\node[comp, right=of E2] (E3) {$E_3$};
+\node[comp, right=of E3] (E4) {$E_4$};
+\node[comp, right=of E4] (I) {$I$};
+\node[comp, right=of I] (R) {$R$};
+
+\draw[redflow] (S) -- node[above, lab, red!75!black] {$\lambda_{t,j}$} (E1);
+\draw[flow] (E1) -- node[above, lab] {$4\gamma$} (E2);
+\draw[flow] (E2) -- node[above, lab] {$4\gamma$} (E3);
+\draw[flow] (E3) -- node[above, lab] {$4\gamma$} (E4);
+\draw[flow] (E4) -- node[above, lab] {$4\gamma$} (I);
+\draw[flow] (I) -- node[above, lab] {$\delta$} (R);
+\end{tikzpicture}
+\caption{\(SE_4IR\) compartmental model. Arrow labels show transition rates: \(\lambda_{t,j}\) is the force of infection at internal step \(j\) of day \(t\), \(4\gamma\) is the exposed-stage progression rate, and \(\delta\) is the recovery rate.}
+\label{fig:seeeeir_model}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{../figures/image2.png}
+\caption{Weibull generation-time target compared with the fitted SEIR and \(SE_4IR\) generation-time distribution.}
+\label{fig:generation_time}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{../figures/final_two_stage_direct_fit.png}
+\caption{NHS COVID-19 App observed daily exposure incidence and \(SE_4IR\) compartmental fitted transmission data. Vertical dotted lines mark the selected Euro 2020 match dates.}
+\label{fig:final_two_stage_direct_fit}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\linewidth]{../figures/discrete_additive_matchbeta_dow.png}
+\caption{Final DOW \(\beta_{\mathrm{DOW}}\) multipliers from the two-stage direct fit.}
+\label{fig:dow_multiplier}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{../figures/dow_no_dow_forward_1jun_1nov.png}
+\caption{Forward simulation comparing fitted trajectories with and without DOW multipliers.}
+\label{fig:dow_no_dow_forward}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{../figures/no_match_counterfactual.png}
+\caption{Transmission events and infectious prevalence with and without match additions under the final two-stage direct-fit model.}
+\label{fig:no_match_counterfactual}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{../figures/density_cumexposure_additive_no_bootstrap.png}
+\caption{Randomisation distribution of cumulative exposure events over 18 June--18 July 2021, compared with the empirical match-addition arrangement.}
+\label{fig:match_randomisation_density}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{../figures/hart_delta_vs_weibull_generation_time.png}
+\caption{Current Weibull generation-time target compared with the Hart et al. Delta intrinsic generation-time distribution.}
+\label{fig:hart_delta_vs_weibull_generation_time}
+\end{figure}
+
+\end{document}

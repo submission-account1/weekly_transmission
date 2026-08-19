@@ -1,0 +1,10 @@
+"parameter","date","value"
+"N_eff_fixed",NA,13823112
+"beta_initialisation_fixed",NA,0.4
+"gamma_fixed",NA,0.232428630390477
+"delta_fixed",NA,0.929720435497548
+"fine_dt_days",NA,0.01
+"fine_steps_per_day",NA,100
+"sigma_obs_fixed",NA,0.35
+"fitted_initialisation_E_total_0",2021-05-11,2105.49514284
+"fitted_initialisation_I_0",2021-05-11,1

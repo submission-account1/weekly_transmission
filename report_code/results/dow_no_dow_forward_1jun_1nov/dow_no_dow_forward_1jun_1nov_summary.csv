@@ -1,0 +1,2 @@
+"model","analysis_start","analysis_end","n_days","observed_exposure_total","with_dow_total","no_dow_total","cumulative_ratio_dow_to_no_dow","cumulative_ratio_no_dow_to_dow","final_day","final_day_with_dow","final_day_no_dow","final_day_ratio_dow_to_no_dow","final_day_ratio_no_dow_to_dow"
+"dow_no_dow_forward_1jun_1nov",2021-06-01,2021-11-01,154,121131.716623634,118593.670207689,94550.7567704874,1.25428578531173,0.797266469659841,2021-11-01,373.45773469983,255.490194374976,1.4617302069594,0.684120773613991

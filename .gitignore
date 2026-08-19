@@ -1,0 +1,11 @@
+.DS_Store
+.Rhistory
+.RData
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.xdv
+*.synctex.gz
+texput.log
