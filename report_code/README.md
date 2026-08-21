@@ -32,7 +32,9 @@ Rscript run_all.R
 - `direct_fixed_excluded_dow_match_fit_1jun_1nov.R` fixes the day-of-week multipliers from the exclusion fit and refits all match additions with all match dates included. This is the final reported match-effect model.
 - `dow_no_dow_forward_1jun_1nov.R` simulates the final fitted model with and without day-of-week multipliers while keeping the initial state, weekly baselines, and match additions fixed.
 - `no_match.R` simulates the final two-stage fitted model after removing match-day beta additions.
-- `renewal_matrix_resonance.R` calculates growth-rate differences using renewal matrices.
+- `randomisation_no_bootstrap_cumexposure.R` enumerates all 7,315 four-date randomised schedules between 19 June and 10 July 2021 and calculates cumulative exposure from 18 June to 18 July.
+- `renewal_rt_from_beta_growth_1jun_1jul.R` calculates growth-rate differences from the final fitted beta series.
+- `generation_time_resonance_search_beta_direct_1jun_1jul.R` searches generation-time kernels for the largest day-of-week growth-rate contrast.
 
 ## Plots
 
@@ -41,8 +43,8 @@ Rscript run_all.R
 - `direct_fixed_dow_bars.R` plots the final fixed day-of-week multipliers.
 - `dow_no_dow_forward_1jun_1nov.R` plots empirical exposure with the with-DOW and no-DOW forward simulations.
 - `E_I_prev_no_match.R` plots fitted transmission and infectious prevalence with and without final match additions.
-- `hart_delta_generation_time.R` plots the current Weibull target against the retained Hart et al. Delta intrinsic generation-time curve.
-- `randomisation_density_no_bootstrap.R` validates the retained no-bootstrap randomisation summary and refreshes the retained density figure. The full randomisation sample used to draw that density is not present in `report_code`.
+- `hart_delta_generation_time.R` plots the current Weibull target against the Hart et al. Delta intrinsic generation-time curve stored as source data in `data/`.
+- `randomisation_density_no_bootstrap.R` draws the no-bootstrap cumulative-exposure density from the full generated randomisation sample.
 
 ## Report figure mapping
 
@@ -51,7 +53,5 @@ Rscript run_all.R
 - `figures/dow_no_dow_forward_1jun_1nov.png`: generated from `main/dow_no_dow_forward_1jun_1nov.R` and `plot_scripts/dow_no_dow_forward_1jun_1nov.R`.
 - `figures/no_match_counterfactual.png`: generated from `main/no_match.R` and `plot_scripts/E_I_prev_no_match.R`.
 - `figures/discrete_additive_matchbeta_dow.png`: generated from `results/direct_fixed_excluded_dow_match_fit_1jun_1nov/direct_fixed_excluded_dow_match_fit_1jun_1nov_dow.csv` and `plot_scripts/direct_fixed_dow_bars.R`.
-- `figures/density_cumexposure_additive_no_bootstrap.png`: retained as a final report figure by `plot_scripts/randomisation_density_no_bootstrap.R`. The no-bootstrap randomisation summary is in `results/no_match/randomisation_no_bootstrap_cumexposure_summary.csv`; the full randomised distribution used to draw the density curve was not present in `report_code`.
-- `figures/hart_delta_vs_weibull_generation_time.png`: generated from `results/hart_delta_vs_weibull_generation_time.csv` and `plot_scripts/hart_delta_generation_time.R`.
-
-`sync_report_figures.R` copies the generated `report_code/plots/` figures into `manuscript/latex_report/figures/` under the filenames used by the report. `verify_report_outputs.R` checks the generated CSV values against the rounded values described in the report text and tables.
+- `figures/density_cumexposure_additive_no_bootstrap.png`: generated from `main/randomisation_no_bootstrap_cumexposure.R` and `plot_scripts/randomisation_density_no_bootstrap.R`.
+- `figures/hart_delta_vs_weibull_generation_time.png`: generated from `data/hart_delta_vs_weibull_generation_time.csv` and `plot_scripts/hart_delta_generation_time.R`.

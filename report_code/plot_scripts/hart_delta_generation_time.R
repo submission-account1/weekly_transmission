@@ -2,13 +2,13 @@ suppressPackageStartupMessages(library(ggplot2))
 
 source(if (file.exists(file.path("R", "config.R"))) file.path("R", "config.R") else file.path("report_code", "R", "config.R"))
 
-input_path <- file.path(results_dir, "hart_delta_vs_weibull_generation_time.csv")
+input_path <- file.path(data_dir, "hart_delta_vs_weibull_generation_time.csv")
 output_png <- file.path(plots_dir, "hart_delta_vs_weibull_generation_time.png")
 
 if (!file.exists(input_path)) {
   stop(
-    "Missing ", input_path, ". The Hart/Delta comparison curve data must be ",
-    "present to regenerate hart_delta_vs_weibull_generation_time.png.",
+    "Missing ", input_path, ". The Hart/Delta comparison curve is stored as ",
+    "source data for this external literature comparison.",
     call. = FALSE
   )
 }

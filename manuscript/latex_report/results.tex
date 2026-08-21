@@ -24,7 +24,27 @@ The final transmission fit used a two-stage direct forward-simulation procedure.
 
 The initial joint direct-exposure fit reproduced the overall scale of exposure incidence reasonably well: the simulated total exposure count was 95.2\% of the observed total, corresponding to an overall underestimation of 4.8\% and a mean absolute daily percentage error (MAPE) of 15.5\%. The final forward-simulated trajectory reproduced the empirical exposure series closely (Figure~\ref{fig:final_two_stage_direct_fit}). Across the 154 daily observations from 1 June to 1 November 2021, the observed exposure total was 121,132 and the fitted exposure total was 118,594, equal to 97.90\% of the observed total. The RMSE was 166.08 daily exposure events and the log RMSE was 0.1619.
 
-The fitted DOW pattern was skewed towards Friday and the weekend. The final DOW multipliers were 0.878 for Monday, 0.860 for Tuesday, 0.814 for Wednesday, 0.828 for Thursday, 1.102 for Friday, 1.589 for Saturday, and 1.121 for Sunday, with the DOW geometric mean equal to one by construction. Saturday had the largest fitted multiplier, while Monday to Thursday were below the weekly baseline.
+The fitted DOW pattern was skewed towards Friday and the weekend (Table~\ref{tab:dow_multipliers}). Saturday had the largest fitted multiplier, while Monday to Thursday were below the weekly baseline.
+
+\begin{table}[H]
+\centering
+\caption{Final DOW \(\beta_{\mathrm{DOW}}\) multipliers from the two-stage direct fit. The geometric mean is one by construction.}
+\label{tab:dow_multipliers}
+\small
+\begin{tabular}{l c}
+\toprule
+Day & \(\beta_{\mathrm{DOW}}\)\\
+\midrule
+Monday & 0.878\\
+Tuesday & 0.860\\
+Wednesday & 0.814\\
+Thursday & 0.828\\
+Friday & 1.102\\
+Saturday & 1.589\\
+Sunday & 1.121\\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{figure}[H]
 \centering

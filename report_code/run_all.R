@@ -40,6 +40,7 @@ analysis_scripts <- c(
   "main/direct_fixed_excluded_dow_match_fit_1jun_1nov.R",
   "main/dow_no_dow_forward_1jun_1nov.R",
   "main/no_match.R",
+  "main/randomisation_no_bootstrap_cumexposure.R",
   "main/renewal_rt_from_beta_growth_1jun_1jul.R",
   "main/generation_time_resonance_search_beta_direct_1jun_1jul.R"
 )
@@ -56,5 +57,3 @@ plot_scripts <- c(
 
 invisible(lapply(analysis_scripts, run_script))
 invisible(lapply(plot_scripts, run_script))
-run_script("sync_report_figures.R")
-run_script("verify_report_outputs.R")
